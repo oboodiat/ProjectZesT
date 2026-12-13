@@ -279,6 +279,15 @@ jobs:
             TAG="target-files-${{ matrix.target }}"
           fi
           echo "Downloading previous target_files from release tag: $TAG"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            if [ "${{ inputs.ota_mode }}" = "both" ]; then
+              echo "::warning::Previous target_files tag '$TAG' not found; skipping incremental OTA and building Full ROM only."
+              echo "PREV_TARGET_FILES_ZIP=" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "::error::Previous target_files tag '$TAG' not found for incremental-only build"
+            exit 1
+          fi
           gh release download "$TAG" --dir "$PREV_DIR" --pattern "*target_files*"
 
           shopt -s nullglob
@@ -311,7 +320,7 @@ jobs:
           INC_ZIP=""
           INC_FROM_VERSION=""
 
-          if [ "${{ inputs.ota_mode }}" = "incremental" ] || [ "${{ inputs.ota_mode }}" = "both" ]; then
+          if { [ "${{ inputs.ota_mode }}" = "incremental" ] || [ "${{ inputs.ota_mode }}" = "both" ]; } && [ -n "${PREV_TARGET_FILES_ZIP:-}" ] && [ -f "$PREV_TARGET_FILES_ZIP" ]; then
             echo "Building Incremental OTA zip..."
             ./scripts/build_flashable_zip.sh -i "$PREV_TARGET_FILES_ZIP" "$TARGET_FILES_ZIP"
             INC_ZIP="$(find "$OUT_DIR" -maxdepth 1 -name "*-INCREMENTAL_*.zip" -print -quit)"
@@ -477,7 +486,7 @@ jobs:
               --notes "$(printf '%b' "$NOTES")"
           fi
 
-          rm -rf "$STAGE"
+          rm -rf "$STAGE" "${FULL_ZIP:-}" "${INC_ZIP:-}"
 
       - name: Save target_files.zip for future incremental OTAs
         if: inputs.save_target_files == true
