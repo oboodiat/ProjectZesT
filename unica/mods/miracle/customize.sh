@@ -228,6 +228,11 @@ DELETE_FROM_WORK_DIR "system" "system/priv-app/SmartManager_v5"
 DELETE_FROM_WORK_DIR "system" "system/app/SmartManager_v6_DeviceSecurity"
 
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.samsung.android.applock.xml" 0 0 644 "u:object_r:system_file:s0"
+if ! grep -q 'com.samsung.android.permission.BIOMETRICS_PRIVILEGED' \
+        "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.applock.xml"; then
+    sed -i 's|</privapp-permissions>|        <permission name="com.samsung.android.permission.BIOMETRICS_PRIVILEGED" />\n    </privapp-permissions>|' \
+        "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.applock.xml"
+fi
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/privapp-permissions-com.samsung.android.sm_cn.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.samsung.android.sm_cn.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "etc/permissions/signature-permissions-com.sec.android.app.firewall.xml" 0 0 644 "u:object_r:system_file:s0"
@@ -265,6 +270,21 @@ ADD_TO_WORK_DIR "m3qxxx" "system" "app/ClockPackage/ClockPackage.apk" 0 0 644 "u
 ADD_TO_WORK_DIR "m3qxxx" "system" "app/SamsungCalculator/SamsungCalculator.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "app/SamsungCalendar/SamsungCalendar.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "m3qxxx" "system" "app/VoiceNote/VoiceNote.apk" 0 0 644 "u:object_r:system_file:s0"
+
+# ClockPackage and VoiceNote use signature-permissions-*.xml (for nonsystem preload apps);
+# install them via /system/preload + vpl_apks_count_list.txt so Samsung PreloadInstaller
+# installs them cleanly on boot instead of being skipped in /system/app.
+for _PRELOAD_APP in ClockPackage VoiceNote; do
+    EVAL "mkdir -p \"$WORK_DIR/system/system/preload/$_PRELOAD_APP\""
+    EVAL "mv \"$WORK_DIR/system/system/app/$_PRELOAD_APP/$_PRELOAD_APP.apk\" \"$WORK_DIR/system/system/preload/$_PRELOAD_APP/$_PRELOAD_APP.apk\""
+    DELETE_FROM_WORK_DIR "system" "system/app/$_PRELOAD_APP"
+    SET_METADATA "system" "system/preload/$_PRELOAD_APP" 0 0 755 "u:object_r:system_file:s0"
+    SET_METADATA "system" "system/preload/$_PRELOAD_APP/$_PRELOAD_APP.apk" 0 0 644 "u:object_r:system_file:s0"
+    if ! grep -q "system/preload/$_PRELOAD_APP/$_PRELOAD_APP.apk" "$WORK_DIR/system/system/etc/vpl_apks_count_list.txt"; then
+        EVAL "echo \"system/preload/$_PRELOAD_APP/$_PRELOAD_APP.apk\" >> \"$WORK_DIR/system/system/etc/vpl_apks_count_list.txt\""
+    fi
+done
+unset _PRELOAD_APP
 
 LOG_STEP_OUT
 
