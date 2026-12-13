@@ -99,11 +99,6 @@ final class NativeProfileStore {
             }
             if (profile == null) return new Bundle();
             Bundle result = decode(profile);
-            if (!inherited) {
-                String requested = identity == null ? "" : identity.getString("scene", "");
-                String saved = result.getString("scene", "");
-                if (!requested.isEmpty() && !"null".equals(requested) && !saved.isEmpty() && !"null".equals(saved) && !requested.equals(saved)) return new Bundle();
-            }
             if ("clock".equals(scope) && identity != null) {
                 String fontPath = identity.getString("fontPath", "");
                 String imported = result.getString("fontFile", "");
@@ -186,8 +181,30 @@ final class NativeProfileStore {
         if (screen < 0 || screen > 2 || orientation < 0 || orientation > 2)
             throw new IllegalArgumentException("Invalid display identity");
         try {
-            String key = "wallpaper-depth:" + identity.getInt("wallpaperId") + ":" + screen + ":" + orientation;
-            JSONObject profile = load().getJSONObject("profiles").optJSONObject(key);
+            migrateFromCeIfNeeded(file.getBaseFile());
+            JSONObject profiles = load().getJSONObject("profiles");
+            int wallpaper = identity.getInt("wallpaperId");
+            String key = "wallpaper-depth:" + wallpaper + ":" + screen + ":" + orientation;
+            JSONObject profile = profiles.optJSONObject(key);
+            if (profile == null) {
+                String suffix = ":" + screen + ":" + orientation;
+                String best = null;
+                int bestId = -1;
+                for (java.util.Iterator<String> keys = profiles.keys(); keys.hasNext();) {
+                    String candidate = keys.next();
+                    if (!candidate.startsWith("wallpaper-depth:") || !candidate.endsWith(suffix)) continue;
+                    String[] parts = candidate.split(":");
+                    if (parts.length != 4) continue;
+                    int id;
+                    try { id = Integer.parseInt(parts[1]); } catch (NumberFormatException ignored) { continue; }
+                    boolean older = id <= wallpaper, bestOlder = bestId <= wallpaper;
+                    if (best == null || (older && !bestOlder) || (older == bestOlder && id > bestId)) {
+                        best = candidate;
+                        bestId = id;
+                    }
+                }
+                if (best != null) profile = profiles.optJSONObject(best);
+            }
             return profile == null ? new Bundle() : decode(profile);
         } catch (JSONException error) {
             throw new IllegalStateException("Invalid wallpaper depth profile", error);

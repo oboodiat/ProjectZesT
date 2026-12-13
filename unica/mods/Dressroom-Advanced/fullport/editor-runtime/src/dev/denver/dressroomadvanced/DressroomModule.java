@@ -270,12 +270,13 @@ public final class DressroomModule {
             // treat that placeholder as a non-image or as the "previous" image (v0.15 primes this
             // check at onCreate, before the Clock panel opened it).
             if (current.key().isEmpty() && !state.known) return;
+            boolean wasKnown = state.known;
             String previousKey = state.source.key();
             boolean changed = state.source.observe(current.key());
             if (changed && (previousKey == null || previousKey.isEmpty())) changed = false;
             state.known = true;
             state.image = current.image();
-            if (depthSaveHolds == 0 && (changed || !state.image)) {
+            if (depthSaveHolds == 0 && (changed || (wasKnown && !state.image))) {
                 if (changed || !state.reset)
                     invalidateDepth(
                             changed

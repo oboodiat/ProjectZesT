@@ -2,6 +2,6 @@
 <provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:name="dev.denver.dressroomadvanced.SettingsProvider"
     android:authorities="io.mesalabs.unica.dressroomadvanced.settings"
-    android:directBootAware="true"
+    android:directBootAware="false"
     android:exported="true" android:grantUriPermissions="false" />
 <!-- Exported access is checked by Binder UID/package in every provider entrypoint. -->

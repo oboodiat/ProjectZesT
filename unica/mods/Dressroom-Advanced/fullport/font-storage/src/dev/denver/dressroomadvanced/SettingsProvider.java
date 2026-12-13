@@ -113,13 +113,22 @@ public final class SettingsProvider extends ContentProvider {
                 || !segments.get(0).equals("masks")
                 || !segments.get(1).matches("[0-9a-f]{64}"))
             throw new java.io.FileNotFoundException("Invalid mask path");
-        java.io.File directory = new java.io.File(getContext().getFilesDir(), "depth-masks");
+        java.io.File directory = maskDir();
         if (write && !directory.isDirectory() && !directory.mkdirs())
             throw new java.io.FileNotFoundException("Could not create mask directory");
         java.io.File file = new java.io.File(directory, segments.get(1));
-        if (!write)
+        if (!write) {
+            java.io.File readTarget = file;
+            if (!readTarget.isFile()) {
+                try {
+                    java.io.File ce = new java.io.File(new java.io.File(getContext().getFilesDir(), "depth-masks"), segments.get(1));
+                    if (ce.isFile()) readTarget = ce;
+                } catch (RuntimeException ignored) {
+                }
+            }
             return android.os.ParcelFileDescriptor.open(
-                    file, android.os.ParcelFileDescriptor.MODE_READ_ONLY);
+                    readTarget, android.os.ParcelFileDescriptor.MODE_READ_ONLY);
+        }
         if (file.isFile())
             return android.os.ParcelFileDescriptor.open(
                     new java.io.File("/dev/null"), android.os.ParcelFileDescriptor.MODE_WRITE_ONLY);
@@ -164,14 +173,18 @@ public final class SettingsProvider extends ContentProvider {
         }
     }
 
+    private java.io.File maskDir() {
+        android.content.Context ctx = getContext();
+        android.content.Context app = ctx.getApplicationContext() != null ? ctx.getApplicationContext() : ctx;
+        return new java.io.File(app.createDeviceProtectedStorageContext().getFilesDir(), "depth-masks");
+    }
+
     private void awaitMasks(Bundle data) {
         for (String field : DepthMetadata.BLOBS) {
             String key = data.getString(field + "Ref");
             if (key == null) continue;
             DepthStorage.uri(key);
-            java.io.File file =
-                    new java.io.File(
-                            new java.io.File(getContext().getFilesDir(), "depth-masks"), key);
+            java.io.File file = new java.io.File(maskDir(), key);
             long deadline = android.os.SystemClock.uptimeMillis() + 3000;
             synchronized (maskReady) {
                 while (!file.isFile()) {
