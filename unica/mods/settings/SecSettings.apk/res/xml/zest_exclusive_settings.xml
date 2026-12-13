@@ -9,5 +9,5 @@
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <Preference android:title="@string/unica_rom_version_title" android:key="zest_rom_version" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.ROMVersionPreferenceController" />
     <Preference android:title="@string/unica_device_name_title" android:key="zest_device_name" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.DeviceNamePreferenceController" />
-    <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_unica_settings_about" android:title="@string/zest_about_title" android:key="zest_about_settings" android:fragment="io.mesalabs.unica.settings.about.AboutZesTFragment" settings:controller="io.mesalabs.unica.settings.about.AboutZesTPreferenceController" />
+    <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_unica_settings_about" android:title="@string/zest_about_title" android:key="zest_about_settings" android:summary="@string/zest_about_summary" android:fragment="io.mesalabs.unica.settings.about.AboutZesTFragment" settings:controller="io.mesalabs.unica.settings.about.AboutZesTPreferenceController" />
 </PreferenceScreen>

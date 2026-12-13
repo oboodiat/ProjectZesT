@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen android:title="iOS Volume Bar &amp; Mixer" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+<PreferenceScreen android:title="@string/zest_vol_screen_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <SecSwitchPreference android:persistent="false" android:title="Enable iOS Volume Bar" android:key="zest_ios_volume_enabled" android:summary="Use native Liquid Glass volume HUD and App Volume Mixer" android:defaultValue="true" />
-    <SecPreferenceCategory android:title="App Volume Mixer">
-        <SecSwitchPreference android:persistent="false" android:title="Enable App Volume Mixer" android:key="appVolume" android:summary="Per-app volume sliders for playing and pinned apps" android:defaultValue="true" />
-        <SecPreference android:persistent="false" android:title="Pinned Mixer Apps" android:key="appPackages" android:summary="Auto (playing apps only)" />
-        <SecSwitchPreference android:persistent="false" android:title="Show Mixer Tabs" android:key="showMixerTabs" android:summary="Switch between System and App Volume pages" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Show System Volume" android:key="showSystemVolume" android:summary="Include System volume slider in expanded mixer" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Show Sound Mode Buttons" android:key="showSoundModes" android:summary="Quick Ring, Vibrate, and Mute buttons in mixer" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Hold to Expand Mixer" android:key="holdExpand" android:summary="Press and hold the volume pill to open full mixer" android:defaultValue="true" />
+    <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_enable_title" android:key="zest_ios_volume_enabled" android:summary="@string/zest_vol_enable_summary" android:defaultValue="true" />
+    <SecPreferenceCategory android:title="@string/zest_vol_cat_mixer">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_appvol_title" android:key="appVolume" android:summary="@string/zest_vol_appvol_summary" android:defaultValue="true" />
+        <SecPreference android:persistent="false" android:title="@string/zest_vol_pinned_title" android:key="appPackages" android:summary="@string/zest_vol_pinned_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_tabs_title" android:key="showMixerTabs" android:summary="@string/zest_vol_tabs_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_sysvol_title" android:key="showSystemVolume" android:summary="@string/zest_vol_sysvol_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_soundmodes_title" android:key="showSoundModes" android:summary="@string/zest_vol_soundmodes_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_holdexpand_title" android:key="holdExpand" android:summary="@string/zest_vol_holdexpand_summary" android:defaultValue="true" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Liquid Glass &amp; Appearance">
-        <SecPreference android:persistent="false" android:title="Volume Bar Material" android:key="volumeTheme" android:summary="Liquid Glass" />
-        <SecSwitchPreference android:persistent="false" android:title="Match Mixer Material" android:key="matchMixer" android:summary="Use the same glass material on the expanded mixer" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Live Liquid Blur" android:key="liquidBlur" android:summary="Real-time screen sampling behind the glass capsule" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Body Refraction" android:key="bodyRefraction" android:summary="Optical lens refraction across the glass capsule" android:defaultValue="true" />
-        <SecPreference android:persistent="false" android:title="Glass Strength" android:key="glassStrength" android:summary="Balanced" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Glass Depth" android:key="depthPercent" android:defaultValue="50" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Glass Tint" android:key="tintPercent" android:defaultValue="35" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Blur Radius" android:key="blurRadiusDp" android:defaultValue="18" />
-        <SecPreference android:persistent="false" android:title="Edge Glow Style" android:key="glowStyle" android:summary="Soft White" />
-        <SecSwitchPreference android:persistent="false" android:title="Safe Compatibility Glass" android:key="safeGlass" android:summary="Simpler fallback glass renderer if artifacts appear" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Battery-Friendly Sampling" android:key="batteryGlass" android:summary="Lower backdrop capture frequency to save power" android:defaultValue="false" />
+    <SecPreferenceCategory android:title="@string/zest_vol_cat_glass">
+        <SecPreference android:persistent="false" android:title="@string/zest_vol_material_title" android:key="volumeTheme" android:summary="@string/zest_vol_material_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_matchmixer_title" android:key="matchMixer" android:summary="@string/zest_vol_matchmixer_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_liquidblur_title" android:key="liquidBlur" android:summary="@string/zest_vol_liquidblur_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_refract_title" android:key="bodyRefraction" android:summary="@string/zest_vol_refract_summary" android:defaultValue="true" />
+        <SecPreference android:persistent="false" android:title="@string/zest_vol_strength_title" android:key="glassStrength" android:summary="@string/zest_vol_strength_summary" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_vol_depth_title" android:key="depthPercent" android:summary="@string/zest_vol_depth_summary" android:defaultValue="50" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_vol_tint_title" android:key="tintPercent" android:summary="@string/zest_vol_tint_summary" android:defaultValue="35" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_vol_blur_title" android:key="blurRadiusDp" android:summary="@string/zest_vol_blur_summary" android:defaultValue="18" />
+        <SecPreference android:persistent="false" android:title="@string/zest_vol_glow_title" android:key="glowStyle" android:summary="@string/zest_vol_glow_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_safeglass_title" android:key="safeGlass" android:summary="@string/zest_vol_safeglass_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_batteryglass_title" android:key="batteryGlass" android:summary="@string/zest_vol_batteryglass_summary" android:defaultValue="false" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Position &amp; Behavior">
-        <SecSwitchPreference android:persistent="false" android:title="Place on Right Side" android:key="right" android:summary="Show volume bar on the right edge (off = left edge)" android:defaultValue="false" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Vertical Position" android:key="height" android:defaultValue="38" />
-        <SecSwitchPreference android:persistent="false" android:title="Horizontal Bar in Landscape" android:key="horizontalBar" android:summary="Switch to a top horizontal bar when rotated" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Exact iOS Bar Geometry" android:key="exactIosBar" android:summary="Reference-accurate iOS proportions and spring curves" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Compact Size" android:key="compactSize" android:summary="Slightly slimmer capsule width and height" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Start Thin &amp; Expand" android:key="thinFirst" android:summary="Begin as a slim iOS bar and expand on touch or repeat press" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Keep Expanded Full Size" android:key="keepFull" android:summary="Always open directly at full capsule width" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Show Percentage" android:key="showPercent" android:summary="Display numeric volume level inside the capsule" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Show Stream Title" android:key="volumeTitle" android:summary="Show Media, Ring, or Call label above the bar" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Show on Lock Screen" android:key="lockscreenBar" android:summary="Use iOS Volume Bar while the device is locked" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Step Haptics" android:key="stepHaptics" android:summary="Tactile tick on each volume step" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Fluid Spring Motion" android:key="fluidMotion" android:summary="Elastic stretch and wave physics while dragging" android:defaultValue="true" />
+    <SecPreferenceCategory android:title="@string/zest_vol_cat_pos">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_right_title" android:key="right" android:summary="@string/zest_vol_right_summary" android:defaultValue="false" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_vol_height_title" android:key="height" android:summary="@string/zest_vol_height_summary" android:defaultValue="38" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_horiz_title" android:key="horizontalBar" android:summary="@string/zest_vol_horiz_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_exact_title" android:key="exactIosBar" android:summary="@string/zest_vol_exact_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_compact_title" android:key="compactSize" android:summary="@string/zest_vol_compact_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_thinfirst_title" android:key="thinFirst" android:summary="@string/zest_vol_thinfirst_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_keepfull_title" android:key="keepFull" android:summary="@string/zest_vol_keepfull_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_percent_title" android:key="showPercent" android:summary="@string/zest_vol_percent_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_title_title" android:key="volumeTitle" android:summary="@string/zest_vol_title_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_lock_title" android:key="lockscreenBar" android:summary="@string/zest_vol_lock_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_haptics_title" android:key="stepHaptics" android:summary="@string/zest_vol_haptics_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_vol_fluid_title" android:key="fluidMotion" android:summary="@string/zest_vol_fluid_summary" android:defaultValue="true" />
     </SecPreferenceCategory>
 </PreferenceScreen>

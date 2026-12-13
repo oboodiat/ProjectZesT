@@ -1,29 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen android:title="Dynamic Island" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+<PreferenceScreen android:title="@string/zest_di_screen_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <SecSwitchPreference android:persistent="false" android:title="Enable Dynamic Island" android:key="unica_dynamic_island" android:summary="Use native DynamicX 2.5.1 island" android:defaultValue="true" />
-    <SecPreferenceCategory android:title="Display">
-        <SecSwitchPreference android:persistent="false" android:title="Notch Mode" android:key="show_as_notch" android:summary="Attach to the frame for U/V notch phones" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Hide in Landscape" android:key="hide_in_landscape" android:summary="Hide the island when the screen rotates" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Keep Position in Landscape" android:key="keep_position_in_landscape" android:summary="Island stays at the camera cutout when rotated" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Hide when Idle" android:key="hide_when_idle" android:summary="Swallow the island into the camera hole while idle" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="iOS behavior" android:key="bubble_ios_behavior" android:summary="Balanced bubble with equal side paddings" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Smart iOS behavior" android:key="smart_ios_behavior" android:summary="Auto-adjust pill width around calibrated camera" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="iPhone 18 behavior" android:key="iphone_18_behavior" android:summary="Show Clock and Media right bubbles as iPhone 18 pill" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Triple Island" android:key="triple_island_enabled" android:summary="Show a second bubble on the left when 3+ plugins are active" android:defaultValue="true" />
+    <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_enable_title" android:key="unica_dynamic_island" android:summary="@string/zest_di_enable_summary" android:defaultValue="true" />
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_display">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_notch_title" android:key="show_as_notch" android:summary="@string/zest_di_notch_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_hide_land_title" android:key="hide_in_landscape" android:summary="@string/zest_di_hide_land_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_keep_land_title" android:key="keep_position_in_landscape" android:summary="@string/zest_di_keep_land_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_hide_idle_title" android:key="hide_when_idle" android:summary="@string/zest_di_hide_idle_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_ios_beh_title" android:key="bubble_ios_behavior" android:summary="@string/zest_di_ios_beh_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_smart_ios_title" android:key="smart_ios_behavior" android:summary="@string/zest_di_smart_ios_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_ip18_title" android:key="iphone_18_behavior" android:summary="@string/zest_di_ip18_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_triple_title" android:key="triple_island_enabled" android:summary="@string/zest_di_triple_summary" android:defaultValue="true" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Interaction">
-        <SecSwitchPreference android:persistent="false" android:title="Expand Bubble Directly" android:key="bubble_direct_expand" android:summary="Use Expand Gesture directly on the bubble" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Open in Compact Mode" android:key="open_app_in_compact" android:summary="Allow opening the app even when compact" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="Mute While App Open" android:key="suppress_when_app_open" android:summary="Hide island events while inside the active app" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Hide During System Panels" android:key="hide_during_system_panels" android:summary="Return to idle while notification shade or control center is open" android:defaultValue="true" />
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_geometry">
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_x_title" android:key="island_x" android:summary="@string/zest_di_x_summary" android:defaultValue="0" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_y_title" android:key="island_y" android:summary="@string/zest_di_y_summary" android:defaultValue="0" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_width_title" android:key="island_width" android:summary="@string/zest_di_width_summary" android:defaultValue="100" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_height_title" android:key="island_height" android:summary="@string/zest_di_height_summary" android:defaultValue="32" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_compact_w_title" android:key="island_compact_width" android:summary="@string/zest_di_compact_w_summary" android:defaultValue="160" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_compact_h_title" android:key="island_compact_height" android:summary="@string/zest_di_compact_h_summary" android:defaultValue="36" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_corner_title" android:key="island_corner_radius" android:summary="@string/zest_di_corner_summary" android:defaultValue="20" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_corner_exp_title" android:key="island_corner_radius_expanded" android:summary="@string/zest_di_corner_exp_summary" android:defaultValue="36" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_exp_margin_title" android:key="island_expanded_margin" android:summary="@string/zest_di_exp_margin_summary" android:defaultValue="12" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Media Style">
-        <SecSwitchPreference android:persistent="false" android:title="Album Gradient" android:key="media_gradient_enabled" android:summary="Two-color gradient taken from the album art" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Glow" android:key="media_glow_enabled" android:summary="Soft light along the bottom edge of the media island" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Close after stop" android:key="media_auto_close_enabled" android:summary="Close media island 15s after playback stops" android:defaultValue="true" />
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_visuals">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_stroke_title" android:key="island_stroke_enabled" android:summary="@string/zest_di_stroke_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_stroke_idle_title" android:key="island_stroke_in_idle" android:summary="@string/zest_di_stroke_idle_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_stroke_exp_title" android:key="island_stroke_in_expanded" android:summary="@string/zest_di_stroke_exp_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_shadow_title" android:key="island_shadow_enabled" android:summary="@string/zest_di_shadow_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_shadow_idle_title" android:key="island_shadow_in_idle" android:summary="@string/zest_di_shadow_idle_summary" android:defaultValue="false" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_shadow_int_title" android:key="island_shadow_intensity" android:summary="@string/zest_di_shadow_int_summary" android:defaultValue="50" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_shadow_depth_title" android:key="island_shadow_depth" android:summary="@string/zest_di_shadow_depth_summary" android:defaultValue="16" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_shadow_soft_title" android:key="island_shadow_softness" android:summary="@string/zest_di_shadow_soft_summary" android:defaultValue="20" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_blur_title" android:key="blur_enabled" android:summary="@string/zest_di_blur_summary" android:defaultValue="true" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_blur_int_title" android:key="blur_intensity" android:summary="@string/zest_di_blur_int_summary" android:defaultValue="50" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Lock Screen">
-        <SecSwitchPreference android:persistent="false" android:title="Lock Screen Auth Plugin" android:key="plugin_lock_screen_enabled" android:summary="Auto-detects Fingerprint or Face ID unlock; hides other plugins on lock screen" android:defaultValue="true" />
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_interaction">
+        <SecPreference android:persistent="false" android:title="@string/zest_di_expand_mode_title" android:key="expand_mode" android:summary="@string/zest_di_expand_mode_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_direct_expand_title" android:key="bubble_direct_expand" android:summary="@string/zest_di_direct_expand_summary" android:defaultValue="false" />
+        <SecPreference android:persistent="false" android:title="@string/zest_di_open_app_mode_title" android:key="open_app_mode" android:summary="@string/zest_di_open_app_mode_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_open_compact_title" android:key="open_app_in_compact" android:summary="@string/zest_di_open_compact_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_suppress_app_title" android:key="suppress_when_app_open" android:summary="@string/zest_di_suppress_app_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_hide_panels_title" android:key="hide_during_system_panels" android:summary="@string/zest_di_hide_panels_summary" android:defaultValue="true" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_plugins">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_media_title" android:key="plugin_media_enabled" android:summary="@string/zest_di_p_media_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_notif_title" android:key="plugin_notification_enabled" android:summary="@string/zest_di_p_notif_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_call_title" android:key="plugin_call_enabled" android:summary="@string/zest_di_p_call_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_clock_title" android:key="plugin_clock_enabled" android:summary="@string/zest_di_p_clock_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_battery_title" android:key="plugin_battery_enabled" android:summary="@string/zest_di_p_battery_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_bt_title" android:key="plugin_bluetooth_enabled" android:summary="@string/zest_di_p_bt_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_lock_plugin_title" android:key="plugin_lock_screen_enabled" android:summary="@string/zest_di_lock_plugin_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_flash_title" android:key="plugin_flashlight_enabled" android:summary="@string/zest_di_p_flash_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_hotspot_title" android:key="plugin_hotspot_enabled" android:summary="@string/zest_di_p_hotspot_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_dnd_title" android:key="plugin_dnd_enabled" android:summary="@string/zest_di_p_dnd_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_rec_title" android:key="plugin_screen_record_enabled" android:summary="@string/zest_di_p_rec_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_dl_title" android:key="plugin_download_enabled" android:summary="@string/zest_di_p_dl_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_nav_title" android:key="plugin_navigation_enabled" android:summary="@string/zest_di_p_nav_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_transit_title" android:key="plugin_transit_enabled" android:summary="@string/zest_di_p_transit_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_uber_title" android:key="plugin_uber_enabled" android:summary="@string/zest_di_p_uber_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_sports_title" android:key="plugin_sports_enabled" android:summary="@string/zest_di_p_sports_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_p_custom_title" android:key="plugin_custom_enabled" android:summary="@string/zest_di_p_custom_summary" android:defaultValue="true" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_media">
+        <SecPreference android:persistent="false" android:title="@string/zest_di_media_bg_title" android:key="media_background_style" android:summary="@string/zest_di_media_bg_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_media_grad_title" android:key="media_gradient_enabled" android:summary="@string/zest_di_media_grad_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_media_glow_title" android:key="media_glow_enabled" android:summary="@string/zest_di_media_glow_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_media_close_title" android:key="media_auto_close_enabled" android:summary="@string/zest_di_media_close_summary" android:defaultValue="true" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_media_delay_title" android:key="media_auto_close_sec" android:summary="@string/zest_di_media_delay_summary" android:defaultValue="15" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_media_w_title" android:key="media_compact_width" android:summary="@string/zest_di_media_w_summary" android:defaultValue="160" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_notif">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_notif_fg_title" android:key="notification_foreground" android:summary="@string/zest_di_notif_fg_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_notif_priv_title" android:key="notification_lock_privacy" android:summary="@string/zest_di_notif_priv_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_notif_collapse_title" android:key="notification_collapse_long" android:summary="@string/zest_di_notif_collapse_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_notif_autoexp_title" android:key="notification_dock_auto_expand" android:summary="@string/zest_di_notif_autoexp_summary" android:defaultValue="false" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_notif_dur_title" android:key="notification_duration_sec" android:summary="@string/zest_di_notif_dur_summary" android:defaultValue="5" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_battery">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_bat_chg_title" android:key="battery_show_charging" android:summary="@string/zest_di_bat_chg_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_bat_norm_title" android:key="battery_show_ringer_normal" android:summary="@string/zest_di_bat_norm_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_bat_vib_title" android:key="battery_show_ringer_vibrate" android:summary="@string/zest_di_bat_vib_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_di_bat_sil_title" android:key="battery_show_ringer_silent" android:summary="@string/zest_di_bat_sil_summary" android:defaultValue="true" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_bat_chg_dur_title" android:key="battery_charging_duration_sec" android:summary="@string/zest_di_bat_chg_dur_summary" android:defaultValue="4" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_bat_ring_dur_title" android:key="battery_ringer_duration_sec" android:summary="@string/zest_di_bat_ring_dur_summary" android:defaultValue="3" />
+    </SecPreferenceCategory>
+
+    <SecPreferenceCategory android:title="@string/zest_di_cat_lock">
+        <SecPreference android:persistent="false" android:title="@string/zest_di_lock_auth_title" android:key="lock_auth_mode" android:summary="@string/zest_di_lock_auth_summary" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_lock_width_title" android:key="lock_screen_compact_width" android:summary="@string/zest_di_lock_width_summary" android:defaultValue="126" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_di_lock_fp_size_title" android:key="lock_fingerprint_size_dp" android:summary="@string/zest_di_lock_fp_size_summary" android:defaultValue="28" />
     </SecPreferenceCategory>
 </PreferenceScreen>

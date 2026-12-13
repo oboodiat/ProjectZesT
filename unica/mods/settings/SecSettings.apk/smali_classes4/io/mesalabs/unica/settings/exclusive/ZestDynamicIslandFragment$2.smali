@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindJsonToggle(Ljava/lang/String;Z)V
+    value = Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->bindBool(Ljava/lang/String;Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 130
+    .line 200
     iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$2;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;
 
     iput-object p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$2;->val$key:Ljava/lang/String;
@@ -58,19 +58,19 @@
 .method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
     .registers 4
 
-    .line 133
+    .line 203
     instance-of p1, p2, Ljava/lang/Boolean;
 
     if-eqz p1, :cond_19
 
-    .line 134
+    .line 204
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$2;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;
 
-    invoke-static {p1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->-$$Nest$mreadConfig(Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;)Lorg/json/JSONObject;
+    invoke-static {p1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->-$$Nest$mreadPrefs(Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;)Lorg/json/JSONObject;
 
     move-result-object p1
 
-    .line 136
+    .line 206
     :try_start_a
     iget-object v0, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$2;->val$key:Ljava/lang/String;
 
@@ -78,23 +78,23 @@
 
     invoke-virtual {p1, v0, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 137
+    .line 207
     iget-object p2, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$2;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;
 
-    invoke-static {p2, p1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->-$$Nest$mwriteConfig(Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;Lorg/json/JSONObject;)V
+    invoke-static {p2, p1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->-$$Nest$mwritePrefs(Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;Lorg/json/JSONObject;)V
     :try_end_16
     .catchall {:try_start_a .. :try_end_16} :catchall_17
 
     goto :goto_18
 
-    .line 138
+    .line 208
     :catchall_17
     move-exception p1
 
     :goto_18
     nop
 
-    .line 140
+    .line 210
     :cond_19
     const/4 p1, 0x1
 

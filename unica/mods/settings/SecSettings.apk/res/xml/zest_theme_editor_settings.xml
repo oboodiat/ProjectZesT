@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen android:title="ZesT Theme Studio" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestExclusiveSettingsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+<PreferenceScreen android:title="@string/zest_theme_screen_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestExclusiveSettingsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <SecPreferenceCategory android:title="Theme Preset">
-        <SecPreference android:title="Base Preset" android:key="theme_preset" android:summary="Ocean Cyan" android:persistent="false" />
-        <SecSwitchPreference android:title="Enable Custom Theme" android:key="zest_theme_custom_enabled" android:summary="Override preset with your own custom colors and glow" android:defaultValue="false" android:persistent="false" />
+    <SecPreferenceCategory android:title="@string/zest_theme_cat_preset">
+        <SecPreference android:title="@string/zest_theme_preset_title" android:key="theme_preset" android:summary="@string/zest_theme_preset_summary" android:persistent="false" />
+        <SecSwitchPreference android:title="@string/zest_theme_custom_title" android:key="zest_theme_custom_enabled" android:summary="@string/zest_theme_custom_summary" android:defaultValue="false" android:persistent="false" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Custom Colors">
-        <SecPreference android:title="Accent Color (Hex / Swatch)" android:key="zest_theme_accent_hex" android:summary="#38BDF8" android:persistent="false" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Accent Red" android:key="zest_theme_accent_r" android:defaultValue="56" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Accent Green" android:key="zest_theme_accent_g" android:defaultValue="189" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Accent Blue" android:key="zest_theme_accent_b" android:defaultValue="248" />
-        <SecPreference android:title="Background Top Color" android:key="zest_theme_bg_top" android:summary="#071E36" android:persistent="false" />
-        <SecPreference android:title="Background Bottom Color" android:key="zest_theme_bg_bottom" android:summary="#030B16" android:persistent="false" />
+    <SecPreferenceCategory android:title="@string/zest_theme_cat_colors">
+        <SecPreference android:title="@string/zest_theme_accent_hex_title" android:key="zest_theme_accent_hex" android:summary="@string/zest_theme_accent_hex_summary" android:persistent="false" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_theme_accent_r_title" android:key="zest_theme_accent_r" android:summary="@string/zest_theme_accent_r_summary" android:defaultValue="56" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_theme_accent_g_title" android:key="zest_theme_accent_g" android:summary="@string/zest_theme_accent_g_summary" android:defaultValue="189" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_theme_accent_b_title" android:key="zest_theme_accent_b" android:summary="@string/zest_theme_accent_b_summary" android:defaultValue="248" />
+        <SecPreference android:title="@string/zest_theme_bg_top_title" android:key="zest_theme_bg_top" android:summary="@string/zest_theme_bg_top_summary" android:persistent="false" />
+        <SecPreference android:title="@string/zest_theme_bg_bottom_title" android:key="zest_theme_bg_bottom" android:summary="@string/zest_theme_bg_bottom_summary" android:persistent="false" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Ambient Glow &amp; Hero Card">
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Ambient Glow Intensity" android:key="zest_theme_glow_alpha" android:defaultValue="70" />
-        <SecPreference android:title="Custom Hero Badge Text" android:key="zest_theme_badge_text" android:summary="Custom Theme" android:persistent="false" />
+    <SecPreferenceCategory android:title="@string/zest_theme_cat_glow">
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_theme_glow_alpha_title" android:key="zest_theme_glow_alpha" android:summary="@string/zest_theme_glow_alpha_summary" android:defaultValue="70" />
+        <SecPreference android:title="@string/zest_theme_badge_title" android:key="zest_theme_badge_text" android:summary="@string/zest_theme_badge_summary" android:persistent="false" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Reset">
-        <SecPreference android:title="Reset Custom Theme" android:key="zest_theme_reset" android:summary="Restore default Ocean Cyan theme settings" android:persistent="false" />
+    <SecPreferenceCategory android:title="@string/zest_theme_cat_reset">
+        <SecPreference android:title="@string/zest_theme_reset_title" android:key="zest_theme_reset" android:summary="@string/zest_theme_reset_summary" android:persistent="false" />
     </SecPreferenceCategory>
 </PreferenceScreen>

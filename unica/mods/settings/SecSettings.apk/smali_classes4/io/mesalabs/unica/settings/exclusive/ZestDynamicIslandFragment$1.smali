@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 110
+    .line 180
     iput-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$1;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,14 +46,14 @@
 .method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
     .registers 6
 
-    .line 113
+    .line 183
     iget-object p1, p0, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment$1;->this$0:Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;
 
     invoke-virtual {p1}, Lio/mesalabs/unica/settings/exclusive/ZestDynamicIslandFragment;->getContext()Landroid/content/Context;
 
     move-result-object p1
 
-    .line 114
+    .line 184
     const/4 v0, 0x1
 
     if-eqz p1, :cond_30
@@ -62,7 +62,7 @@
 
     if-eqz v1, :cond_30
 
-    .line 116
+    .line 186
     :try_start_d
     invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -86,9 +86,9 @@
     const/4 p2, 0x0
 
     :goto_1e
-    invoke-static {v1, v2, p2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    invoke-static {v1, v2, p2}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    .line 117
+    .line 187
     invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p1
@@ -105,14 +105,14 @@
 
     goto :goto_2f
 
-    .line 118
+    .line 188
     :catchall_2e
     move-exception p1
 
     :goto_2f
     nop
 
-    .line 120
+    .line 190
     :cond_30
     return v0
 .end method

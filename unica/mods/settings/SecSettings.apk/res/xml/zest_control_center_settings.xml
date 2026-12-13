@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen android:title="iOS Control Center" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
+<PreferenceScreen android:title="@string/zest_cc_screen_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.exclusive.ZestIosModsFragment" settings:topLevelPreferenceKey="top_level_about_phone"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <SecSwitchPreference android:persistent="false" android:title="Enable Control Center" android:key="unica_control_center" android:summary="Use native iOS Control Center 2.73 panel" android:defaultValue="true" />
-    <SecPreferenceCategory android:title="Appearance &amp; Motion">
-        <SecPreference android:persistent="false" android:title="Backdrop Blur Mode" android:key="backdrop" android:summary="System Live Blur" />
-        <SecSwitchPreference android:persistent="false" android:title="Liquid Glass Refraction" android:key="glass_refract" android:summary="Real-time optical refraction along tile edges" android:defaultValue="false" />
-        <SecSwitchPreference android:persistent="false" android:title="iOS Spring Motion" android:key="ios_motion" android:summary="Fluid spring physics when opening and swiping pages" android:defaultValue="true" />
-        <SecPreference android:persistent="false" android:title="Panel Language" android:key="lang" android:summary="System Default" />
+    <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_enable_title" android:key="unica_control_center" android:summary="@string/zest_cc_enable_summary" android:defaultValue="true" />
+    <SecPreferenceCategory android:title="@string/zest_cc_cat_appearance">
+        <SecPreference android:persistent="false" android:title="@string/zest_cc_backdrop_title" android:key="backdrop" android:summary="@string/zest_cc_backdrop_summary" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_glass_refract_title" android:key="glass_refract" android:summary="@string/zest_cc_glass_refract_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_ios_motion_title" android:key="ios_motion" android:summary="@string/zest_cc_ios_motion_summary" android:defaultValue="true" />
+        <SecPreference android:persistent="false" android:title="@string/zest_cc_lang_title" android:key="lang" android:summary="@string/zest_cc_lang_summary" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Notification Center">
-        <SecSwitchPreference android:persistent="false" android:title="iOS Notification Center" android:key="notif_center" android:summary="Replace notification shade with native iOS style" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Notification Center Blur" android:key="nc_blur" android:summary="Apply live backdrop blur behind notifications" android:defaultValue="true" />
+    <SecPreferenceCategory android:title="@string/zest_cc_cat_notif">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_notif_center_title" android:key="notif_center" android:summary="@string/zest_cc_notif_center_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_nc_blur_title" android:key="nc_blur" android:summary="@string/zest_cc_nc_blur_summary" android:defaultValue="true" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Haptics">
-        <SecSwitchPreference android:persistent="false" android:title="Vibrate When Paging" android:key="haptic_on" android:summary="Subtle haptic tick when switching Control Center pages" android:defaultValue="true" />
-        <SecSwitchPreference android:persistent="false" android:title="Touch Haptics" android:key="haptic_touch" android:summary="Haptic feedback when toggling tiles and sliders" android:defaultValue="true" />
-        <SecPreference android:persistent="false" android:title="Haptic Feel" android:key="haptic_style" android:summary="Page (Soft Swell)" />
-        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="Haptic Strength" android:key="haptic_strength" android:defaultValue="100" />
-        <SecPreference android:persistent="false" android:title="Test Haptic Vibration" android:key="haptic_try" android:summary="Preview current haptic feel and strength" />
+    <SecPreferenceCategory android:title="@string/zest_cc_cat_haptics">
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_haptic_on_title" android:key="haptic_on" android:summary="@string/zest_cc_haptic_on_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_haptic_touch_title" android:key="haptic_touch" android:summary="@string/zest_cc_haptic_touch_summary" android:defaultValue="true" />
+        <SecPreference android:persistent="false" android:title="@string/zest_cc_haptic_style_title" android:key="haptic_style" android:summary="@string/zest_cc_haptic_style_summary" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_cc_haptic_strength_title" android:key="haptic_strength" android:summary="@string/zest_cc_haptic_strength_summary" android:defaultValue="100" />
+        <SecPreference android:persistent="false" android:title="@string/zest_cc_haptic_try_title" android:key="haptic_try" android:summary="@string/zest_cc_haptic_try_summary" />
     </SecPreferenceCategory>
-    <SecPreferenceCategory android:title="Custom Control Apps">
-        <SecPreference android:persistent="false" android:title="Customize Control Shortcuts" android:key="cc_custom_apps" android:summary="Choose which app opens for Camera, Calculator, Notes, Wallet, and more" />
-        <SecPreference android:persistent="false" android:title="Reset Control Shortcuts" android:key="cc_reset_apps" android:summary="Restore default apps for all Control Center shortcuts" />
+    <SecPreferenceCategory android:title="@string/zest_cc_cat_apps">
+        <SecPreference android:persistent="false" android:title="@string/zest_cc_custom_apps_title" android:key="cc_custom_apps" android:summary="@string/zest_cc_custom_apps_summary" />
+        <SecPreference android:persistent="false" android:title="@string/zest_cc_reset_apps_title" android:key="cc_reset_apps" android:summary="@string/zest_cc_reset_apps_summary" />
     </SecPreferenceCategory>
 </PreferenceScreen>
