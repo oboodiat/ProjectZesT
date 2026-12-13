@@ -4,5 +4,8 @@ service prophide /system/bin/prophide.sh
     disabled
     oneshot
 
+on post-fs-data
+    start prophide
+
 on property:service.bootanim.exit=1
     start prophide
