@@ -37,6 +37,31 @@ index 25bf82f9..e46b5e33 100644
      sget-object v0, Landroid/provider/Settings$Global;->sNameValueCache:Landroid/provider/Settings$NameValueCache;
  
      invoke-virtual {v0, p0, p1, p2}, Landroid/provider/Settings$NameValueCache;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
+diff --git a/smali_classes3/android/provider/Settings$Secure.smali b/smali_classes3/android/provider/Settings$Secure.smali
+--- a/smali_classes3/android/provider/Settings$Secure.smali
++++ b/smali_classes3/android/provider/Settings$Secure.smali
+@@ -5121,6 +5121,21 @@
+     throw p0
+ 
+     :cond_2
++    invoke-virtual {p0}, Landroid/content/ContentResolver;->getPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {p0, v0, p1}, Lio/mesalabs/unica/HideDeveloperStatusUtils;->shouldHideDevStatus(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_zest_sec_orig
++
++    const-string p0, "0"
++
++    return-object p0
++
++    :cond_zest_sec_orig
+     sget-object v0, Landroid/provider/Settings$Secure;->sNameValueCache:Landroid/provider/Settings$NameValueCache;
+ 
+     invoke-virtual {v0, p0, p1, p2}, Landroid/provider/Settings$NameValueCache;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
 diff --git a/smali_classes7/io/mesalabs/unica/HideDeveloperStatusUtils$Action.smali b/smali_classes7/io/mesalabs/unica/HideDeveloperStatusUtils$Action.smali
 new file mode 100644
 index 00000000..71db276a
@@ -200,7 +225,7 @@ new file mode 100644
 index 00000000..7126a143
 --- /dev/null
 +++ b/smali_classes7/io/mesalabs/unica/HideDeveloperStatusUtils.smali
-@@ -0,0 +1,371 @@
+@@ -0,0 +1,407 @@
 +.class public final Lio/mesalabs/unica/HideDeveloperStatusUtils;
 +.super Ljava/lang/Object;
 +.source "HideDeveloperStatusUtils.java"
@@ -232,7 +257,7 @@ index 00000000..7126a143
 +
 +    new-instance v0, Ljava/util/HashSet;
 +
-+    const/4 v1, 0x3
++    const/16 v1, 0x9
 +
 +    new-array v1, v1, [Ljava/lang/String;
 +
@@ -251,6 +276,42 @@ index 00000000..7126a143
 +    const/4 v2, 0x2
 +
 +    const-string v3, "development_settings_enabled"
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x3
++
++    const-string v3, "stay_on_while_plugged_in"
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x4
++
++    const-string v3, "mock_location"
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x5
++
++    const-string v3, "allow_mock_location"
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x6
++
++    const-string v3, "wait_for_debugger"
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x7
++
++    const-string v3, "debug_app"
++
++    aput-object v3, v1, v2
++
++    const/16 v2, 0x8
++
++    const-string v3, "usb_mass_storage_enabled"
 +
 +    aput-object v3, v1, v2
 +
