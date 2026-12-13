@@ -478,12 +478,21 @@ DOWNLOAD_FILE()
     local URL="$1"
     local OUTPUT="$2"
     local CACHE_DIR="${OUT_DIR:-/tmp}/downloads"
+    local BASE_URL="${URL%%\?*}"
+    local BASE_NAME
     local URL_HASH
     local CACHE_FILE
     local TMP_FILE
 
-    URL_HASH="$(printf '%s' "$URL" | sha1sum | cut -d ' ' -f 1)"
-    CACHE_FILE="$CACHE_DIR/${URL_HASH}_$(basename "${URL%%\?*}")"
+    BASE_NAME="$(basename "$BASE_URL")"
+    if [[ "$BASE_NAME" == prePost_*.apk ]]; then
+        # Galaxy Store rotates CDN hosts and signed query tokens on every request,
+        # while the prePost_<id>.apk filename itself is unique per app build.
+        CACHE_FILE="$CACHE_DIR/$BASE_NAME"
+    else
+        URL_HASH="$(printf '%s' "$BASE_URL" | sha1sum | cut -d ' ' -f 1)"
+        CACHE_FILE="$CACHE_DIR/${URL_HASH}_${BASE_NAME}"
+    fi
     TMP_FILE="${CACHE_FILE}.tmp"
 
     mkdir -p "$(dirname "$OUTPUT")" "$CACHE_DIR"
@@ -491,6 +500,17 @@ DOWNLOAD_FILE()
     if [ -s "$CACHE_FILE" ]; then
         cp -f "$CACHE_FILE" "$OUTPUT"
         return $?
+    fi
+
+    # Reuse any previously cached prePost_*.apk with an old hash prefix
+    if [[ "$BASE_NAME" == prePost_*.apk ]]; then
+        local EXISTING_CACHE
+        EXISTING_CACHE="$(find "$CACHE_DIR" -maxdepth 1 -type f -name "*_${BASE_NAME}" -size +0c -print -quit 2>/dev/null)"
+        if [ -n "$EXISTING_CACHE" ] && [ -s "$EXISTING_CACHE" ]; then
+            mv -f "$EXISTING_CACHE" "$CACHE_FILE"
+            cp -f "$CACHE_FILE" "$OUTPUT"
+            return $?
+        fi
     fi
 
     rm -f "$TMP_FILE"
