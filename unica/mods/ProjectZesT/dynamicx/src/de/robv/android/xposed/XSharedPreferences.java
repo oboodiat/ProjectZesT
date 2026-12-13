@@ -74,10 +74,13 @@ public class XSharedPreferences {
             } catch (Throwable ignored) {
             }
         }
-        // Always reflect live biometric detection (fingerprint vs face_id_compact) if auto-detect is active
-        String detected = NativeDynamicXBridge.getDetectedAuthMode();
-        if (detected != null) {
-            map.put("lock_auth_mode", detected);
+        // Reflect live biometric detection (fingerprint vs face_id_compact) when mode is auto or unset
+        Object curAuth = map.get("lock_auth_mode");
+        if (curAuth == null || "auto".equals(curAuth)) {
+            String detected = NativeDynamicXBridge.getDetectedAuthMode();
+            if (detected != null) {
+                map.put("lock_auth_mode", detected);
+            }
         }
         cached = map;
     }

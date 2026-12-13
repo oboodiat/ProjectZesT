@@ -141,6 +141,8 @@ public final class NativeDynamicXBridge {
                     (IXposedHookLoadPackage) entryCls.getDeclaredConstructor().newInstance();
             entry.handleLoadPackage(lpp);
 
+            XposedBridge.dispatchBefore(
+                    "android.app.Instrumentation#callApplicationOnCreate", null, app);
             XposedBridge.dispatchAfterVoid(
                     "android.app.Instrumentation#callApplicationOnCreate", null, app);
             Log.i(TAG, "DynamicX 2.5.1 native SystemUI host initialized");
@@ -195,18 +197,22 @@ public final class NativeDynamicXBridge {
     }
 
     public static void onAfter0(String key, Object thisObj) {
+        XposedBridge.dispatchBefore(key, thisObj);
         XposedBridge.dispatchAfterVoid(key, thisObj);
     }
 
     public static void onAfter1(String key, Object thisObj, Object a0) {
+        XposedBridge.dispatchBefore(key, thisObj, a0);
         XposedBridge.dispatchAfterVoid(key, thisObj, a0);
     }
 
     public static void onAfter2(String key, Object thisObj, Object a0, Object a1) {
+        XposedBridge.dispatchBefore(key, thisObj, a0, a1);
         XposedBridge.dispatchAfterVoid(key, thisObj, a0, a1);
     }
 
     public static void onAfter3(String key, Object thisObj, Object a0, Object a1, Object a2) {
+        XposedBridge.dispatchBefore(key, thisObj, a0, a1, a2);
         XposedBridge.dispatchAfterVoid(key, thisObj, a0, a1, a2);
     }
 
