@@ -1,28 +1,28 @@
-KERNEL_API="https://api.github.com/repos/MOMSTEALER16/android_kernel_samsung_a23xq_6.1/releases/latest"
+KERNEL_API="https://api.github.com/repos/blxyzY/android_kernel_samsung_a23_5.15/releases/latest"
 KERNEL_ZIP_URL="$(curl -fsSL "$KERNEL_API" | grep -oE '"browser_download_url":[[:space:]]*"[^"]+\.zip"' | head -n 1 | cut -d '"' -f 4)"
 
 if [ -z "$KERNEL_ZIP_URL" ]; then
-    LOGE "Gagal mendapatkan URL .zip kernel dari $KERNEL_API"
+    LOGE "Failed to retrieve the kernel .zip URL from $KERNEL_API"
     return 1
 fi
 
 KERNEL_TMP="$TMP_DIR/kernel_pkg"
 EVAL "rm -rf \"$KERNEL_TMP\" && mkdir -p \"$KERNEL_TMP/unzipped\""
 
-LOG "  - Mengunduh dan mengekstrak arsip kernel..."
+LOG "  - Downloading and extracting the kernel archive..."
 DOWNLOAD_FILE "$KERNEL_ZIP_URL" "$KERNEL_TMP/kernel.zip"
 EVAL "unzip -oq \"$KERNEL_TMP/kernel.zip\" -d \"$KERNEL_TMP/unzipped\""
-LOG "  - Done: Arsip kernel berhasil diekstrak"
+LOG "  - Done: Kernel archive successfully extracted"
 
-LOG "  - Menyalin boot.img, dtbo.img, dan vendor_boot.img..."
+LOG "  - Copying boot.img, dtbo.img, and vendor_boot.img..."
 for IMG in boot.img dtbo.img vendor_boot.img; do
     FOUND_IMG="$(find "$KERNEL_TMP/unzipped" -type f -name "$IMG" -print -quit)"
     if [ -n "$FOUND_IMG" ]; then
         EVAL "rm -f \"$WORK_DIR/kernel/$IMG\""
         EVAL "cp -f \"$FOUND_IMG\" \"$WORK_DIR/kernel/$IMG\""
-        LOG "    + Done menyalin $IMG"
+        LOG "    + Done copying $IMG"
     else
-        LOGW "    ! $IMG tidak ditemukan di dalam arsip kernel"
+        LOGW "    ! $IMG not found in the kernel archives"
     fi
 done
 
@@ -32,9 +32,9 @@ for PART in vendor vendor_dlkm; do
     FOUND_PART="$(find "$KERNEL_TMP/unzipped" -type f -name "${PART}.img" -print -quit)"
     [ -z "$FOUND_PART" ] && continue
 
-    LOG "  - Memproses partisi ${PART}.img (F2FS)..."
+    LOG "  - Processing partition ${PART}.img (F2FS)..."
     if file "$FOUND_PART" | grep -q "Android sparse image"; then
-        LOG "    + Mengonversi ${PART}.img (sparse) ke raw image..."
+        LOG "    + convert ${PART}.img (sparse) ke raw image..."
         EVAL "simg2img \"$FOUND_PART\" \"$KERNEL_TMP/${PART}.raw.img\""
         FOUND_PART="$KERNEL_TMP/${PART}.raw.img"
     fi
@@ -43,18 +43,18 @@ for PART in vendor vendor_dlkm; do
     EVAL "mkdir -p \"$PART_MNT\""
 
     if ! sudo mount -t f2fs -o ro,loop "$FOUND_PART" "$PART_MNT"; then
-        LOGE "Gagal mount ${PART}.img sebagai F2FS"
+        LOGE "failed mount ${PART}.img as F2FS"
         EVAL "rm -rf \"$KERNEL_TMP\""
         return 1
     fi
 
-    LOG "    + Menyalin isi ${PART}.img ke \$WORK_DIR/${PART}..."
+    LOG "    + copying the ${PART}.img ke \$WORK_DIR/${PART}..."
     EVAL "rm -rf \"$WORK_DIR/$PART\" && mkdir -p \"$WORK_DIR/$PART\""
     sudo cp -a "$PART_MNT/." "$WORK_DIR/$PART/"
     sudo chown -R "$(id -u):$(id -g)" "$WORK_DIR/$PART"
-    LOG "    + Done menyalin isi ${PART}"
+    LOG "    + Finished copying the content ${PART}"
 
-    LOG "    + Membuat fs_config-${PART} dan file_context-${PART}..."
+    LOG "    + created fs_config-${PART} dan file_context-${PART}..."
     sudo python3 - "$PART_MNT" "$PART" "$WORK_DIR/configs/fs_config-$PART" "$WORK_DIR/configs/file_context-$PART" << 'PY'
 import os, re, stat, struct, sys
 
@@ -121,9 +121,9 @@ PY
 
     sudo chown "$(id -u):$(id -g)" "$WORK_DIR/configs/fs_config-$PART" "$WORK_DIR/configs/file_context-$PART"
     sudo umount "$PART_MNT"
-    LOG "  - Done memproses partisi ${PART} (unmounted)"
+    LOG "  - Finished processing partition ${PART} (unmounted)"
 done
 
 EVAL "rm -rf \"$KERNEL_TMP\""
-LOG "  - Done: Seluruh file kernel dan partisi vendor selesai dipasang"
+LOG "  - Done: All kernel files and vendor partitions are complete"
 unset KERNEL_API KERNEL_ZIP_URL KERNEL_TMP IMG FOUND_IMG PART FOUND_PART PART_MNT
