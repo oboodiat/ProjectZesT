@@ -95,7 +95,7 @@ index e80f9e2..24361af 100644
  .method public static resolveExternalPackageName(Lcom/android/server/pm/pkg/AndroidPackage;)Ljava/lang/String;
      .locals 1
 
-@@ -1541,6 +1555,144 @@
+@@ -1541,6 +1555,108 @@
      return p0
  .end method
 
@@ -177,33 +177,9 @@ index e80f9e2..24361af 100644
 +    return v1
 +
 +    :cond_4
-+    const-string/jumbo v0, "youtube"
++    const-string v0, "com.google.android.gms"
 +
-+    invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_6
-+
-+    const-string/jumbo v0, "microg"
-+
-+    invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_6
-+
-+    const-string/jumbo v0, "revanced"
-+
-+    invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_6
-+
-+    const-string v0, "gms"
-+
-+    invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result p2
 +
@@ -213,18 +189,6 @@ index e80f9e2..24361af 100644
 +
 +    :cond_5
 +    invoke-virtual {p0, p1}, Lcom/android/server/pm/ComputerEngine;->isCallerSystem(I)Z
-+
-+    move-result p0
-+
-+    if-nez p0, :cond_6
-+
-+    invoke-static {p1}, Landroid/os/Process;->isIsolated(I)Z
-+
-+    move-result p0
-+
-+    if-nez p0, :cond_6
-+
-+    invoke-static {p1}, Landroid/os/Process;->isSdkSandboxUid(I)Z
 +
 +    move-result p0
 +
@@ -240,7 +204,7 @@ index e80f9e2..24361af 100644
  .method public final canPackageQuery(Ljava/lang/String;[Ljava/lang/String;I)[Z
      .locals 10
 
-@@ -12435,6 +12587,29 @@
+@@ -12435,6 +12551,29 @@
 
      invoke-static {}, Landroid/os/Binder;->getCallingUid()I
 
@@ -270,7 +234,7 @@ index e80f9e2..24361af 100644
      move-result v1
 
      move-object v0, p0
-@@ -12466,6 +12641,27 @@
+@@ -12466,6 +12605,27 @@
      goto/16 :goto_4
 
      :cond_0
@@ -298,7 +262,7 @@ index e80f9e2..24361af 100644
      invoke-virtual {p0, p2, p3, p4}, Lcom/android/server/pm/ComputerEngine;->updateFlagsForPackage(IJ)J
 
      move-result-wide p3
-@@ -14704,11 +14900,17 @@
+@@ -14704,11 +14864,17 @@
 
      invoke-virtual {v0, v1, v8, v9, v4}, Lcom/android/server/pm/ComputerEngine;->getPackageInfo(Ljava/lang/String;JI)Landroid/content/pm/PackageInfo;
 
@@ -319,7 +283,7 @@ index e80f9e2..24361af 100644
 
      move-result-object v0
 
-@@ -15658,6 +15860,18 @@
+@@ -15658,6 +15824,18 @@
      goto :goto_7
 
      :cond_1a
@@ -338,7 +302,7 @@ index e80f9e2..24361af 100644
      new-instance v0, Landroid/content/pm/PackageInfoList;
 
      invoke-direct {v0, v6}, Landroid/content/pm/PackageInfoList;-><init>(Ljava/util/List;)V
-@@ -16783,6 +16997,29 @@
+@@ -16783,6 +16961,29 @@
  .method public final getPackageInfo(Ljava/lang/String;JI)Landroid/content/pm/PackageInfo;
      .locals 8
 
@@ -368,7 +332,7 @@ index e80f9e2..24361af 100644
      const-wide/16 v4, -0x1
 
      invoke-static {}, Landroid/os/Binder;->getCallingUid()I
-@@ -21170,6 +21407,29 @@
+@@ -21170,6 +21371,29 @@
      return p0
  .end method
 
@@ -398,7 +362,7 @@ index e80f9e2..24361af 100644
  .method public final isCallerInstallerOfRecord(Lcom/android/server/pm/pkg/AndroidPackage;I)Z
      .locals 1
 
-@@ -21351,6 +21611,63 @@
+@@ -21351,6 +21575,63 @@
      return p0
  .end method
 
@@ -462,7 +426,7 @@ index e80f9e2..24361af 100644
  .method public final isComponentVisibleToInstantApp(ILandroid/content/ComponentName;)Z
      .locals 6
 
-@@ -27879,6 +28196,70 @@
+@@ -27879,6 +28160,70 @@
      return-void
  .end method
 
@@ -533,7 +497,7 @@ index e80f9e2..24361af 100644
  .method public resolveComponentName()Landroid/content/ComponentName;
      .locals 0
 
-@@ -28614,21 +28995,30 @@
+@@ -28614,21 +28959,30 @@
      move v2, v1
 
      :goto_1
@@ -568,7 +532,7 @@ index e80f9e2..24361af 100644
 
      invoke-interface {p1, p5}, Lcom/android/server/pm/pkg/PackageStateInternal;->getUserStateOrDefault(I)Lcom/android/server/pm/pkg/PackageUserStateInternal;
 
-@@ -28638,15 +29028,15 @@
+@@ -28638,15 +28992,15 @@
 
      move-result v3
 
@@ -588,7 +552,7 @@ index e80f9e2..24361af 100644
      invoke-interface {p1}, Lcom/android/server/pm/pkg/PackageState;->getPackageName()Ljava/lang/String;
 
      move-result-object p6
-@@ -28655,12 +29045,12 @@
+@@ -28655,12 +29009,12 @@
 
      move-result p6
 
@@ -604,7 +568,7 @@ index e80f9e2..24361af 100644
 
      invoke-interface {p1, p5}, Lcom/android/server/pm/pkg/PackageStateInternal;->getUserStateOrDefault(I)Lcom/android/server/pm/pkg/PackageUserStateInternal;
 
-@@ -28670,12 +29060,12 @@
+@@ -28670,12 +29024,12 @@
 
      move-result p2
 
@@ -620,7 +584,7 @@ index e80f9e2..24361af 100644
 
      iget-object p1, p0, Lcom/android/server/pm/ComputerEngine;->mInstrumentation:Lcom/android/server/utils/WatchedArrayMap;
 
-@@ -28687,7 +29077,7 @@
+@@ -28687,7 +29041,7 @@
 
      check-cast p1, Lcom/android/internal/pm/pkg/component/ParsedInstrumentation;
 
@@ -629,7 +593,7 @@ index e80f9e2..24361af 100644
 
      invoke-interface {p1}, Lcom/android/internal/pm/pkg/component/ParsedInstrumentation;->getTargetPackage()Ljava/lang/String;
 
-@@ -28697,11 +29087,11 @@
+@@ -28697,11 +29051,11 @@
 
      move-result p1
 
@@ -643,7 +607,7 @@ index e80f9e2..24361af 100644
      invoke-virtual {p0, p4, p3}, Lcom/android/server/pm/ComputerEngine;->isComponentVisibleToInstantApp(ILandroid/content/ComponentName;)Z
 
      move-result p0
-@@ -28710,7 +29100,7 @@
+@@ -28710,7 +29064,7 @@
 
      return p0
 
@@ -652,7 +616,7 @@ index e80f9e2..24361af 100644
      invoke-interface {p1}, Lcom/android/server/pm/pkg/PackageStateInternal;->getPkg()Lcom/android/internal/pm/parsing/pkg/AndroidPackageInternal;
 
      move-result-object p0
-@@ -28723,7 +29113,7 @@
+@@ -28723,7 +29077,7 @@
 
      return p0
 
@@ -661,7 +625,7 @@ index e80f9e2..24361af 100644
      invoke-interface {p1, p5}, Lcom/android/server/pm/pkg/PackageStateInternal;->getUserStateOrDefault(I)Lcom/android/server/pm/pkg/PackageUserStateInternal;
 
      move-result-object p2
-@@ -28732,22 +29122,22 @@
+@@ -28732,22 +29086,22 @@
 
      move-result p2
 
@@ -689,7 +653,7 @@ index e80f9e2..24361af 100644
      invoke-static {v4}, Landroid/os/UserHandle;->getAppId(I)I
 
      move-result p2
-@@ -28766,7 +29156,7 @@
+@@ -28766,7 +29120,7 @@
 
      return p0
 
@@ -698,7 +662,7 @@ index e80f9e2..24361af 100644
      invoke-static {v4}, Landroid/os/UserHandle;->getAppId(I)I
 
      move-result p2
-@@ -28791,29 +29181,105 @@
+@@ -28791,29 +29145,105 @@
 
      return p0
 
