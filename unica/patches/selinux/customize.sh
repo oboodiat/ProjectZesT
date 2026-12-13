@@ -84,6 +84,18 @@ if ! grep -qF "$ION_ALLOCATOR_RULE" "$VENDOR_SEPOLICY"; then
     PATCHED=true
 fi
 
+# Allow fabric_crypto to locate and call the vendor Samsung fkeymaster AIDL HAL
+# (ISehFkeymaster / hal_fkey_service). Without this rule, fabric_crypto aborts
+# every 5 seconds with "Error : Not found Fkeymaster service".
+FABRICCRYPTO_TYPE="fabriccrypto_${CIL_NAME//./_}"
+FABRICCRYPTO_FKEY_RULE="(typeattributeset hal_fkey_client ($FABRICCRYPTO_TYPE))"
+if grep -q '(typeattribute hal_fkey_client)' "$VENDOR_SEPOLICY" && \
+        grep -q "(typeattribute $FABRICCRYPTO_TYPE)" "$WORK_DIR/vendor/etc/selinux/plat_pub_versioned.cil" && \
+        ! grep -qF "$FABRICCRYPTO_FKEY_RULE" "$VENDOR_SEPOLICY"; then
+    printf '%s\n' "$FABRICCRYPTO_FKEY_RULE" >> "$VENDOR_SEPOLICY"
+    PATCHED=true
+fi
+
 # The Android 17 suspend daemon reads the legacy Exynos wakeup-source tree
 # while collecting wakelock statistics. The source policy labels that tree
 # but does not grant the system_suspend domain read access, so every wakeup
