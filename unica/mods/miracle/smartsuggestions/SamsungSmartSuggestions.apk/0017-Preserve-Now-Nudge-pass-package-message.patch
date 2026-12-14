@@ -1,0 +1,14 @@
+Subject: [PATCH] Preserve-Now-Nudge-pass-package-message (One UI 9.5, no debug info)
+
+--- a/smali_classes12/com/samsung/android/moneta/datacollector/application/notification/PdeNotificationListenerService.smali
++++ b/smali_classes12/com/samsung/android/moneta/datacollector/application/notification/PdeNotificationListenerService.smali
+@@ -2439,7 +2439,9 @@
+
+     move-result-object v12
+
+-    const-string v13, ""
++    invoke-virtual {v2}, Lcom/samsung/android/pde/data/database/entity/raw/notification/NotificationRawData;->getMessage()Ljava/lang/String;
++
++    move-result-object v13
+
+     iget v14, v0, Lkotlin/jvm/internal/Ref$IntRef;->element:I

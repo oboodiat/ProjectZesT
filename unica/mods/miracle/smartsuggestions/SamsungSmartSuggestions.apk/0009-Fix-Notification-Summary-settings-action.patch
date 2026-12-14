@@ -1,0 +1,22 @@
+Subject: [PATCH] Fix-Notification-Summary-settings-action (One UI 9.5, no debug info)
+
+--- a/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/g.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/g.smali
+@@ -54,9 +54,17 @@
+
+     const/4 v0, 0x4
+
+-    const-string v1, "com.samsung.android.smartsuggestions.feature.aisuggestion.briefsettings.notification.BriefNotificationSummarySettingsActivity"
++    const-string v1, "com.samsung.android.smartsuggestions.feature.aisuggestion.briefsettings.contents.BriefContentsSubSettingsActivity"
+
+     invoke-static {p0, v1, p2, v0, p2}, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/helper/CategorySpecExtensionsKt;->explicitActivityIntent$default(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Landroid/content/Intent;
++
++    move-result-object p0
++
++    const-string v0, "parent_key"
++
++    const-string v1, "summary_notification"
++
++    invoke-virtual {p0, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+     move-result-object p0

@@ -1,0 +1,60 @@
+Subject: [PATCH] Allow-more-Now-Nudge-messenger-packages (One UI 9.5, no debug info)
+
+--- a/smali_classes14/com/samsung/android/pde/domain/codec/event/a.smali
++++ b/smali_classes14/com/samsung/android/pde/domain/codec/event/a.smali
+@@ -202,9 +202,53 @@
+     return-object p0
+
+     :pswitch_f
+-    const-string p0, "com.kakao.talk"
+-
+-    invoke-static {p0}, Lkotlin/collections/u;->listOf(Ljava/lang/Object;)Ljava/util/List;
++    const/4 p0, 0x7
++
++    new-array p0, p0, [Ljava/lang/Object;
++
++    const/4 v0, 0x0
++
++    const-string v1, "com.kakao.talk"
++
++    aput-object v1, p0, v0
++
++    const/4 v0, 0x1
++
++    const-string v1, "com.whatsapp"
++
++    aput-object v1, p0, v0
++
++    const/4 v0, 0x2
++
++    const-string v1, "com.whatsapp.w4b"
++
++    aput-object v1, p0, v0
++
++    const/4 v0, 0x3
++
++    const-string v1, "org.telegram.messenger.web"
++
++    aput-object v1, p0, v0
++
++    const/4 v0, 0x4
++
++    const-string v1, "org.telegram.messenger"
++
++    aput-object v1, p0, v0
++
++    const/4 v0, 0x5
++
++    const-string v1, "com.samsung.android.messaging"
++
++    aput-object v1, p0, v0
++
++    const/4 v0, 0x6
++
++    const-string v1, "com.google.android.apps.messaging"
++
++    aput-object v1, p0, v0
++
++    invoke-static {p0}, Lkotlin/collections/u;->listOf([Ljava/lang/Object;)Ljava/util/List;
+
+     move-result-object p0

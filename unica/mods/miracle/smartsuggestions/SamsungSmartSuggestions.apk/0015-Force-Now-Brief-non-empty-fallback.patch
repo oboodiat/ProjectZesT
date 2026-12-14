@@ -1,0 +1,13 @@
+Subject: [PATCH] Force-Now-Brief-non-empty-fallback (One UI 9.5, no debug info)
+
+--- a/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/core/ranker/AiSuggestionRanker.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/core/ranker/AiSuggestionRanker.smali
+@@ -6565,6 +6565,8 @@
+     goto :goto_0
+
+     :cond_1
++    sget-object v2, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/domain/entity/AiSuggestionBriefType;->MORNING:Lcom/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/domain/entity/AiSuggestionBriefType;
++
+     invoke-virtual {p0}, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/core/ranker/AiSuggestionRanker;->clearBeforeSleepPreference()V
+
+     :goto_0
