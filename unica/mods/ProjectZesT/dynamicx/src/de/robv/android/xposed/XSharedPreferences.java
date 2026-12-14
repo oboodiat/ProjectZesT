@@ -18,10 +18,35 @@ public class XSharedPreferences {
 
     private static Map<String, Object> buildDefaults() {
         Map<String, Object> m = new HashMap<>();
-        // Keep DynamicX built-in app defaults; only apply lightweight GPU/CPU optimizations
+        // Lock Screen defaults (from user reference)
+        m.put("plugin_lock_screen_enabled", Boolean.TRUE);
+        m.put("lock_screen_compact_width", Integer.valueOf(126));
+        m.put("lock_auth_mode", NativeDynamicXBridge.getDetectedAuthMode());
+
+        // Media Style defaults (from user reference)
         m.put("media_background_style", "classic");
-        m.put("media_glow_enabled", Boolean.FALSE);
-        m.put("triple_island_enabled", Boolean.FALSE);
+        m.put("media_gradient_enabled", Boolean.TRUE);
+        m.put("media_glow_enabled", Boolean.TRUE);
+        m.put("media_auto_close_enabled", Boolean.TRUE);
+        m.put("media_auto_close_sec", Integer.valueOf(15));
+
+        // Display defaults (from user reference)
+        m.put("show_as_notch", Boolean.FALSE);
+        m.put("hide_in_landscape", Boolean.FALSE);
+        m.put("keep_position_in_landscape", Boolean.TRUE);
+        m.put("hide_when_idle", Boolean.TRUE);
+        m.put("bubble_ios_behavior", Boolean.TRUE);
+        m.put("smart_ios_behavior", Boolean.FALSE);
+        m.put("iphone_18_behavior", Boolean.FALSE);
+        m.put("triple_island_enabled", Boolean.TRUE);
+
+        // Interaction defaults (from user reference)
+        m.put("expand_mode", "one_tap");
+        m.put("bubble_direct_expand", Boolean.FALSE);
+        m.put("open_app_mode", "tap");
+        m.put("open_app_in_compact", Boolean.FALSE);
+        m.put("suppress_when_app_open", Boolean.TRUE);
+        m.put("hide_during_system_panels", Boolean.TRUE);
         return m;
     }
 
