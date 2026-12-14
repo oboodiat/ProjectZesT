@@ -78,8 +78,6 @@
     <string name="zest_theme_title">Tema ZesT Exclusive</string>
     <string name="zest_theme_summary">Ubah warna aksen &amp; gaya kartu ZesT Exclusive</string>
     <string name="zest_cc_screen_title">Pusat Kontrol iOS</string>
-    <string name="zest_cc_enable_title">Aktifkan Pusat Kontrol</string>
-    <string name="zest_cc_enable_summary">Gunakan panel Pusat Kontrol iOS 3.24 bawaan</string>
     <string name="zest_cc_cat_appearance">Tampilan &amp; Gerakan</string>
     <string name="zest_cc_backdrop_title">Mode Blur Latar Belakang</string>
     <string name="zest_cc_backdrop_summary">Pilih antara blur langsung sistem atau blur tangkapan layar</string>

@@ -130,8 +130,6 @@
     <string name="zest_theme_title">ZesT Exclusive Theme</string>
     <string name="zest_theme_summary">Customize ZesT Exclusive colors &amp; hero card style</string>
     <string name="zest_cc_screen_title">iOS Control Center</string>
-    <string name="zest_cc_enable_title">Enable Control Center</string>
-    <string name="zest_cc_enable_summary">Use native iOS Control Center 3.24 panel</string>
     <string name="zest_cc_cat_appearance">Appearance &amp; Motion</string>
     <string name="zest_cc_backdrop_title">Backdrop Blur Mode</string>
     <string name="zest_cc_backdrop_summary">Choose between system live blur or screen capture blur</string>
@@ -306,7 +304,6 @@
     <string name="unica_spoof_settings_summary">Play Integrity Fix, Keybox, Hide My Applist, and hide developer options</string>
     <string name="unica_extra_settings_summary">App downgrade, screenshot bypass, Google Photos, and game spoofing</string>
     <string name="zest_about_summary">ROM credits, changelog, and ProjectZesT information</string>
-    <string name="unica_native_blur_summary">Enable native One UI live background blur across system surfaces</string>
     <string name="unica_max_refresh_rate_summary">Force display to stay at maximum supported refresh rate</string>
     <string name="unica_boot_sound_summary">Play startup sound when the device powers on</string>
     <string name="unica_keybox_load_summary">Import a custom keybox.xml file for hardware attestation</string>
