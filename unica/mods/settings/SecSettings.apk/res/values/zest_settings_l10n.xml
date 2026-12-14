@@ -197,4 +197,10 @@
     <string name="zest_cc_motion_summary">Smooth spring physics when pulling or swiping panels</string>
     <string name="zest_cc_advanced_title">Edit Tiles &amp; Custom Layout</string>
     <string name="zest_cc_advanced_summary">Customize tile order, pages, and extra toggles</string>
+    <string name="zest_cc_glass_edge27_title">Liquid Glass Edge Rim</string>
+    <string name="zest_cc_glass_edge27_summary">iOS 26 specular highlight border around glass tiles</string>
+    <string name="zest_cc_glass_clarity_title">Glass Clarity</string>
+    <string name="zest_cc_glass_clarity_summary">Adjust transparency and frost intensity of Control Center tiles</string>
+    <string name="zest_cc_legacy_motion_title">Classic Motion</string>
+    <string name="zest_cc_legacy_motion_summary">Use classic lighter panel transition instead of elastic spring</string>
 </resources>

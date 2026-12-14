@@ -197,4 +197,10 @@
     <string name="zest_cc_motion_summary">Animasi pegas halus saat menarik atau menggeser panel</string>
     <string name="zest_cc_advanced_title">Ubah Tile &amp; Tata Letak Lanjutan</string>
     <string name="zest_cc_advanced_summary">Atur urutan tile, halaman, dan kontrol tambahan</string>
+    <string name="zest_cc_glass_edge27_title">Garis Tepi Liquid Glass</string>
+    <string name="zest_cc_glass_edge27_summary">Kilau tepi kaca iOS 26 di sekeliling tiap tile</string>
+    <string name="zest_cc_glass_clarity_title">Kejernihan Kaca</string>
+    <string name="zest_cc_glass_clarity_summary">Atur transparansi dan intensitas kaca pada tile Control Center</string>
+    <string name="zest_cc_legacy_motion_title">Animasi Klasik</string>
+    <string name="zest_cc_legacy_motion_summary">Gunakan transisi panel klasik yang lebih ringan dibanding pegas elastis</string>
 </resources>

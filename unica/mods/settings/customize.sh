@@ -183,6 +183,21 @@ SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     '    invoke-static {p0}, Lio/mesalabs/unica/search/UnicaSearchIndexableResources;->addIndexes(Lcom/android/settingslib/search/SearchIndexableResourcesBase;)V\n\n    return-object p0' \
     > /dev/null
 
+# Hide "Intelligent features" ("Fitur cerdas") from Advanced Features & Settings Search
+INTELLIGENT_FEATURES_CTRL="$(find "$SECSETTINGS_APK" -type f \
+    -path '*/com/samsung/android/settings/usefulfeature/intelligence/intelligentfeatures/controller/IntelligentFeaturesPreferenceController.smali' -printf '%P\n' -quit)"
+if [ -n "$INTELLIGENT_FEATURES_CTRL" ]; then
+    LOG "- Hiding Intelligent features (Fitur cerdas) in Advanced Features"
+    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "$INTELLIGENT_FEATURES_CTRL" "return" \
+        'getAvailabilityStatus()I' '3' \
+        > /dev/null
+fi
+if [ -f "$SECSETTINGS_APK/res/xml/sec_useful_feature.xml" ]; then
+    EVAL "sed -i '/key_intelligent_features/d' \"$SECSETTINGS_APK/res/xml/sec_useful_feature.xml\""
+fi
+unset INTELLIGENT_FEATURES_CTRL
+
 DECODE_APK "system" "system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk"
 TOP_LEVEL_KEYS_COLLECTOR="$(find "$APKTOOL_DIR/system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk" \
     -type f -path '*/com/samsung/android/settings/intelligence/search/categorizing/TopLevelKeysCollector.smali' \

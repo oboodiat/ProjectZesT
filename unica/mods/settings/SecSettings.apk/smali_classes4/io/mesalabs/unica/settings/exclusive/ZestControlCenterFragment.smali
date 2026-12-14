@@ -88,35 +88,35 @@
     sput-object v0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->URI_HAPTIC:Landroid/net/Uri;
 
     .line 31
-    const/16 v0, 0xb
+    const/4 v0, 0x7
 
     new-array v1, v0, [Ljava/lang/String;
 
-    const-string v2, "camera"
+    const-string v2, "translate"
 
     const/4 v3, 0x0
 
     aput-object v2, v1, v3
 
-    const-string v2, "calculator"
+    const-string v2, "home"
 
     const/4 v4, 0x1
 
     aput-object v2, v1, v4
 
-    const-string v2, "timer"
+    const-string v2, "recognizemusic"
 
     const/4 v5, 0x2
 
     aput-object v2, v1, v5
 
-    const-string v2, "alarm"
+    const-string v2, "voicememo"
 
     const/4 v6, 0x3
 
     aput-object v2, v1, v6
 
-    const-string v2, "stopwatch"
+    const-string v2, "magnifier"
 
     const/4 v7, 0x4
 
@@ -128,58 +128,34 @@
 
     aput-object v2, v1, v8
 
-    const-string v2, "voicememo"
+    const-string v2, "googlewallet"
 
     const/4 v9, 0x6
 
     aput-object v2, v1, v9
-
-    const-string v2, "magnifier"
-
-    const/4 v10, 0x7
-
-    aput-object v2, v1, v10
-
-    const-string v2, "wallet"
-
-    const/16 v11, 0x8
-
-    aput-object v2, v1, v11
-
-    const-string v2, "translate"
-
-    const/16 v12, 0x9
-
-    aput-object v2, v1, v12
-
-    const-string v2, "recognizemusic"
-
-    const/16 v13, 0xa
-
-    aput-object v2, v1, v13
 
     sput-object v1, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->APP_KINDS:[Ljava/lang/String;
 
     .line 35
     new-array v0, v0, [Ljava/lang/String;
 
-    const-string v1, "Camera"
+    const-string v1, "Translate"
 
     aput-object v1, v0, v3
 
-    const-string v1, "Calculator"
+    const-string v1, "Home"
 
     aput-object v1, v0, v4
 
-    const-string v1, "Timer"
+    const-string v1, "Recognize Music"
 
     aput-object v1, v0, v5
 
-    const-string v1, "Alarm"
+    const-string v1, "Voice Memo"
 
     aput-object v1, v0, v6
 
-    const-string v1, "Stopwatch"
+    const-string v1, "Magnifier"
 
     aput-object v1, v0, v7
 
@@ -187,25 +163,9 @@
 
     aput-object v1, v0, v8
 
-    const-string v1, "Voice Memo"
-
-    aput-object v1, v0, v9
-
-    const-string v1, "Magnifier"
-
-    aput-object v1, v0, v10
-
     const-string v1, "Wallet"
 
-    aput-object v1, v0, v11
-
-    const-string v1, "Translate"
-
-    aput-object v1, v0, v12
-
-    const-string v1, "Recognize Music"
-
-    aput-object v1, v0, v13
+    aput-object v1, v0, v9
 
     sput-object v0, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->APP_LABELS:[Ljava/lang/String;
 
@@ -240,6 +200,14 @@
     const-string v0, "glass_refract"
 
     const/4 v2, 0x0
+
+    invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefIntToggle(Ljava/lang/String;Z)V
+
+    const-string v0, "glass_edge27"
+
+    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefIntToggle(Ljava/lang/String;Z)V
+
+    const-string v0, "legacy_motion"
 
     invoke-direct {p0, v0, v2}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindPrefIntToggle(Ljava/lang/String;Z)V
 
@@ -360,6 +328,20 @@
     const/16 v6, 0xa
 
     const/16 v7, 0xc8
+
+    move-object v4, p0
+
+    invoke-direct/range {v4 .. v9}, Lio/mesalabs/unica/settings/exclusive/ZestControlCenterFragment;->bindSeek(Ljava/lang/String;IIILjava/lang/String;)V
+
+    const/16 v8, 0x32
+
+    const-string v9, "%"
+
+    const-string v5, "glass_clarity"
+
+    const/4 v6, 0x0
+
+    const/16 v7, 0x64
 
     move-object v4, p0
 

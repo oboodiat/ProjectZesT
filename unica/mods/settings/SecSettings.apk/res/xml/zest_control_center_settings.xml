@@ -5,7 +5,10 @@
     <SecPreferenceCategory android:title="@string/zest_cc_cat_appearance">
         <SecPreference android:persistent="false" android:title="@string/zest_cc_backdrop_title" android:key="backdrop" android:summary="@string/zest_cc_backdrop_summary" />
         <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_glass_refract_title" android:key="glass_refract" android:summary="@string/zest_cc_glass_refract_summary" android:defaultValue="false" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_glass_edge27_title" android:key="glass_edge27" android:summary="@string/zest_cc_glass_edge27_summary" android:defaultValue="true" />
+        <androidx.preference.SeekBarPreference android:layout="@layout/sesl_preference_widget_seekbar" android:persistent="false" android:title="@string/zest_cc_glass_clarity_title" android:key="glass_clarity" android:summary="@string/zest_cc_glass_clarity_summary" android:defaultValue="50" />
         <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_ios_motion_title" android:key="ios_motion" android:summary="@string/zest_cc_ios_motion_summary" android:defaultValue="true" />
+        <SecSwitchPreference android:persistent="false" android:title="@string/zest_cc_legacy_motion_title" android:key="legacy_motion" android:summary="@string/zest_cc_legacy_motion_summary" android:defaultValue="false" />
         <SecPreference android:persistent="false" android:title="@string/zest_cc_lang_title" android:key="lang" android:summary="@string/zest_cc_lang_summary" />
     </SecPreferenceCategory>
     <SecPreferenceCategory android:title="@string/zest_cc_cat_notif">
