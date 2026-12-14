@@ -65,6 +65,8 @@ cat <<'EOF' >> "$SEPOLICY"
 (allow prophide init (process (transition)))
 (allow prophide init (process (noatsecure rlimitinh siginh)))
 ; block access
+(allow prophide block_device (dir (search read open getattr)))
+(allow prophide block_device (lnk_file (read getattr)))
 (allow prophide block_device (blk_file (read open getattr ioctl)))
 (allow prophide emmcblk_device (blk_file (read open getattr ioctl)))
 ; allow calling init_exec by escalating when needed
@@ -76,6 +78,20 @@ cat <<'EOF' >> "$SEPOLICY"
 (allow prophide toolbox_exec (file (read open execute getattr map execute_no_trans)))
 (allow prophide prophide_exec (file (entrypoint read open execute getattr map)))
 EOF
+
+# Explicitly register SELinux file_contexts and metadata so prophide.sh & rezetprop
+# never fall back to u:object_r:system_file:s0 (which prevents init from starting prophide).
+SET_METADATA "system" "system/bin/prophide.sh" 0 0 755 "u:object_r:prophide_exec:s0"
+SET_METADATA "system" "system/bin/rezetprop" 0 0 755 "u:object_r:init_exec:s0"
+SET_METADATA "system" "system/etc/init/prophide.rc" 0 0 644 "u:object_r:system_file:s0"
+PLAT_FC="$WORK_DIR/system/system/etc/selinux/plat_file_contexts"
+if [ -f "$PLAT_FC" ]; then
+    grep -q '/system/bin/prophide' "$PLAT_FC" || \
+        printf '/system/bin/prophide\\.sh\tu:object_r:prophide_exec:s0\n' >> "$PLAT_FC"
+    grep -q '/system/bin/rezetprop' "$PLAT_FC" || \
+        printf '/system/bin/rezetprop\tu:object_r:init_exec:s0\n' >> "$PLAT_FC"
+fi
+unset PLAT_FC
 
 unset VBIMG AVBINFO AVBSIZE PK_OFFSET PK_SIZE SEPOLICY
 unset -f PUB_KEY_ADDR_EXTRACT

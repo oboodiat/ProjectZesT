@@ -1,6 +1,7 @@
 service prophide /system/bin/prophide.sh
     user root
     group root
+    seclabel u:r:prophide:s0
     disabled
     oneshot
 
@@ -8,4 +9,7 @@ on post-fs-data
     start prophide
 
 on property:service.bootanim.exit=1
+    start prophide
+
+on property:sys.boot_completed=1
     start prophide
