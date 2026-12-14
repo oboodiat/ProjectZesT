@@ -420,4 +420,13 @@
     <string name="zest_di_lock_auth_summary">Auto-detect Fingerprint/Face ID or choose a fixed animation</string>
     <string name="zest_di_lock_fp_size_title">Fingerprint Icon Size</string>
     <string name="zest_di_lock_fp_size_summary">Adjust fingerprint animation icon size in dp</string>
+    <string name="zest_bootanim_title">Custom Boot Animation (.zip)</string>
+    <string name="zest_bootanim_summary">Import and switch any AOSP bootanimation.zip without root</string>
+    <string name="zest_bootanim_status_title">Active Boot Animation</string>
+    <string name="zest_bootanim_status_stock">Stock Samsung (QMG)</string>
+    <string name="zest_bootanim_cat_actions">Actions</string>
+    <string name="zest_bootanim_pick_title">Select bootanimation.zip</string>
+    <string name="zest_bootanim_pick_summary">Choose any valid AOSP bootanimation.zip file from storage</string>
+    <string name="zest_bootanim_reset_title">Reset to Stock Boot Animation</string>
+    <string name="zest_bootanim_reset_summary">Remove custom zip and restore stock Samsung animation</string>
 </resources>

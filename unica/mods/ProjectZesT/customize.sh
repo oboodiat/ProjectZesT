@@ -329,4 +329,36 @@ SET_PROP "vendor" "ro.slmk.2nd.swap_free_low_percentage" "15"
 SET_PROP "vendor" "ro.zram.mark_idle_delay_mins" "30"
 SET_PROP "vendor" "ro.zram.first_wb_delay_mins" "360"
 
+# ==============================================================================
+#  Mountless AOSP Boot Animation (.zip) Support + Exclusive Settings Access
+# ==============================================================================
+LOG "- Adding mountless AOSP .zip bootanimation support"
+ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
+    "system/bin/bootanimation_zip" 0 2000 755 "u:object_r:bootanim_exec:s0"
+ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
+    "system/lib64/libbootanimation_rezoss_custom.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
+    "system/lib64/libbootanimation.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
+    "system/etc/init/zest_bootanimation.rc" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
+    "system/etc/unica/zest_bootanimation.sh" 0 2000 755 "u:object_r:system_file:s0"
+
+_BOOTANIM_CIL="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+for _RULE in \
+    '(allow sec_system_init_shell bootanim_exec (file (ioctl read getattr lock map open watch watch_reads)))' \
+    '(allow sec_system_init_shell bootanim_oem_file (file (ioctl read getattr lock map open watch watch_reads)))' \
+    '(allow sec_system_init_shell bootanim_data_file (dir (ioctl read write create getattr setattr lock rename open watch watch_reads add_name remove_name search rmdir)))' \
+    '(allow sec_system_init_shell bootanim_data_file (file (ioctl read write create getattr setattr lock map open watch watch_reads rename unlink)))' \
+    '(allow bootanim bootanim_data_file (dir (ioctl read getattr lock open watch watch_reads search)))' \
+    '(allow bootanim bootanim_data_file (file (ioctl read getattr lock map open watch watch_reads)))' \
+    '(allow system_app bootanim_data_file (dir (ioctl read write create getattr setattr lock rename open watch watch_reads add_name remove_name search rmdir)))' \
+    '(allow system_app bootanim_data_file (file (ioctl read write create getattr setattr lock map open watch watch_reads rename unlink)))'; do
+    if [ -f "$_BOOTANIM_CIL" ] && ! grep -q -F "$_RULE" "$_BOOTANIM_CIL"; then
+        printf '%s\n' "$_RULE" >> "$_BOOTANIM_CIL"
+    fi
+done
+unset _BOOTANIM_CIL _RULE
+
+
 

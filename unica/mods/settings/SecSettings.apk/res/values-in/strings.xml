@@ -369,4 +369,13 @@
     <string name="zest_di_lock_auth_summary">Deteksi otomatis Sidik Jari/Face ID atau pilih animasi tetap</string>
     <string name="zest_di_lock_fp_size_title">Ukuran Ikon Sidik Jari</string>
     <string name="zest_di_lock_fp_size_summary">Atur ukuran ikon animasi sidik jari dalam dp</string>
+    <string name="zest_bootanim_title">Animasi Boot Kustom (.zip)</string>
+    <string name="zest_bootanim_summary">Impor dan ganti bootanimation.zip AOSP bebas tanpa root</string>
+    <string name="zest_bootanim_status_title">Animasi Boot Aktif</string>
+    <string name="zest_bootanim_status_stock">Bawaan Samsung (QMG)</string>
+    <string name="zest_bootanim_cat_actions">Tindakan</string>
+    <string name="zest_bootanim_pick_title">Pilih bootanimation.zip</string>
+    <string name="zest_bootanim_pick_summary">Pilih file bootanimation.zip AOSP yang valid dari penyimpanan</string>
+    <string name="zest_bootanim_reset_title">Kembalikan ke Animasi Boot Bawaan</string>
+    <string name="zest_bootanim_reset_summary">Hapus zip kustom dan kembalikan animasi bawaan Samsung</string>
 </resources>
