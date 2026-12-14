@@ -1,5 +1,32 @@
 SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
 
+LOG "- Adding default runtime permissions and boot grant for Bluetooth"
+mkdir -p "$WORK_DIR/system/system/etc/default-permissions"
+cat << 'EOF' > "$WORK_DIR/system/system/etc/default-permissions/default-permissions-com.android.bluetooth.xml"
+<?xml version="1.0" encoding="utf-8"?>
+<exceptions>
+    <exception package="com.android.bluetooth">
+        <permission name="android.permission.BLUETOOTH_CONNECT" fixed="true"/>
+        <permission name="android.permission.BLUETOOTH_SCAN" fixed="true"/>
+        <permission name="android.permission.BLUETOOTH_ADVERTISE" fixed="true"/>
+        <permission name="android.permission.READ_CONTACTS" fixed="true"/>
+        <permission name="android.permission.WRITE_CONTACTS" fixed="true"/>
+        <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="true"/>
+        <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="true"/>
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="true"/>
+    </exception>
+</exceptions>
+EOF
+SET_METADATA "system" "system/etc/default-permissions/default-permissions-com.android.bluetooth.xml" 0 0 644 "u:object_r:system_file:s0"
+
+mkdir -p "$WORK_DIR/system/system/etc/init"
+cat << 'EOF' > "$WORK_DIR/system/system/etc/init/init.unica.bluetooth.rc"
+# Ensure com.android.bluetooth runtime permissions are granted on both clean and dirty flashes
+on property:sys.boot_completed=1
+    exec_background u:r:shell:s0 shell shell -- /system/bin/sh -c "for p in BLUETOOTH_CONNECT BLUETOOTH_SCAN BLUETOOTH_ADVERTISE READ_CONTACTS WRITE_CONTACTS ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do /system/bin/cmd package grant --user 0 com.android.bluetooth android.permission.$p 2>/dev/null || true; done"
+EOF
+SET_METADATA "system" "system/etc/init/init.unica.bluetooth.rc" 0 0 644 "u:object_r:system_file:s0"
+
 if [[ "$(sha1sum "$WORK_DIR/system/system/apex/com.android.bt.apex" | cut -d " " -f 1)" != \
         "$(sha1sum "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/apex/com.android.bt.apex" | cut -d " " -f 1)" ]]; then
     LOG "\033[0;33m! Nothing to do\033[0m"
@@ -315,19 +342,3 @@ unset BLUETOOTH_APK_IN_APEX BLUETOOTH_APK_LOG_PATH BLUETOOTH_APK_PAYLOAD_PATH \
 unset -f BUILD_APK_IN_APEX BUILD_APEX BUILD_PAYLOAD \
     DECODE_APEX DECODE_APK_IN_APEX EXTRACT_PAYLOAD \
     LOG_MISSING_PATCHES SIGN_APEX SIGN_PAYLOAD
-
-LOG "- Adding default runtime permissions for Bluetooth"
-mkdir -p "$WORK_DIR/system/system/etc/default-permissions"
-cat << 'EOF' > "$WORK_DIR/system/system/etc/default-permissions/default-permissions-com.android.bluetooth.xml"
-<?xml version="1.0" encoding="utf-8"?>
-<exceptions>
-    <exception package="com.android.bluetooth">
-        <permission name="android.permission.BLUETOOTH_CONNECT" fixed="false"/>
-        <permission name="android.permission.BLUETOOTH_SCAN" fixed="false"/>
-        <permission name="android.permission.BLUETOOTH_ADVERTISE" fixed="false"/>
-        <permission name="android.permission.READ_CONTACTS" fixed="false"/>
-        <permission name="android.permission.WRITE_CONTACTS" fixed="false"/>
-    </exception>
-</exceptions>
-EOF
-SET_METADATA "system" "system/etc/default-permissions/default-permissions-com.android.bluetooth.xml" 0 0 644 "u:object_r:system_file:s0"
